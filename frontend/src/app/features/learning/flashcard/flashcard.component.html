@@ -1,0 +1,94 @@
+<div class="flashcard-container">
+    <div class="flashcard-header">
+        <h1>🇯🇵 Flashcard Learning</h1>
+        <button (click)="goToDashboard()" class="btn-back">← Dashboard</button>
+    </div>
+
+    <!-- Mode Toggle -->
+    <div class="mode-toggle">
+        <button 
+            (click)="setMode('all')" 
+            [class.active]="mode === 'all'" 
+            class="mode-btn">
+            📚 Browse All
+        </button>
+        <button 
+            (click)="setMode('due')" 
+            [class.active]="mode === 'due'" 
+            class="mode-btn">
+            ⏰ Due Cards
+        </button>
+    </div>
+
+    <!-- Level Filter (only in Browse All mode) -->
+    <div class="level-filter" *ngIf="mode === 'all'">
+        <select (change)="setLevel($any($event.target).value)" [value]="selectedLevel">
+            <option value="">All Levels</option>
+            <option value="N5">N5 - Beginner</option>
+            <option value="N4">N4 - Elementary</option>
+            <option value="N3">N3 - Intermediate</option>
+            <option value="N2">N2 - Pre-Advanced</option>
+            <option value="N1">N1 - Advanced</option>
+        </select>
+    </div>
+
+    <div class="flashcard-content" *ngIf="!loading && !completed">
+        <div class="progress-bar">
+            <div class="progress-text">{{ currentIndex + 1 }} / {{ getTotalCards() }}</div>
+        </div>
+
+        <div class="card-container" (click)="flipCard()" [class.flipped]="isFlipped">
+            <div class="card">
+                <div class="card-front">
+                    <h2>{{ getVocabulary()?.kanji }}</h2>
+                    <p class="furigana">{{ getVocabulary()?.furigana }}</p>
+                    <p class="hint">Click to flip</p>
+                </div>
+
+                <div class="card-back">
+                    <h3>Meaning</h3>
+                    <p class="meaning">{{ getVocabulary()?.meaning }}</p>
+                    <div class="example" *ngIf="getVocabulary()?.exampleSentence">
+                        <strong>Example:</strong>
+                        <p>{{ getVocabulary()?.exampleSentence }}</p>
+                    </div>
+                    <p class="level-badge" *ngIf="mode === 'all'">{{ getVocabulary()?.levelId }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rating buttons (only in Due mode after flip) -->
+        <div class="rating-buttons" *ngIf="showRating && mode === 'due'">
+            <button (click)="rateCard(1)" class="btn-rating hard">Hard (1 min)</button>
+            <button (click)="rateCard(3)" class="btn-rating medium">Medium (6 days)</button>
+            <button (click)="rateCard(5)" class="btn-rating easy">Easy (4 days)</button>
+        </div>
+
+        <!-- Navigation buttons (Browse All mode) -->
+        <div class="nav-buttons" *ngIf="mode === 'all'">
+            <button 
+                (click)="prevCard(); $event.stopPropagation()" 
+                [disabled]="currentIndex === 0" 
+                class="btn-nav">
+                ← Previous
+            </button>
+            <button 
+                (click)="nextCard(); $event.stopPropagation()" 
+                [disabled]="currentIndex >= getTotalCards() - 1" 
+                class="btn-nav">
+                Next →
+            </button>
+        </div>
+    </div>
+
+    <div class="completion-message" *ngIf="completed">
+        <h2>🎉 Great Job!</h2>
+        <p *ngIf="mode === 'due'">You've completed all reviews for today!</p>
+        <p *ngIf="mode === 'all'">You've browsed all vocabulary!</p>
+        <button (click)="goToDashboard()" class="btn-primary">Back to Dashboard</button>
+    </div>
+
+    <div class="loading-message" *ngIf="loading">
+        <p>Loading flashcards...</p>
+    </div>
+</div>

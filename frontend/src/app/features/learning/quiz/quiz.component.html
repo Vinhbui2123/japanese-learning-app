@@ -1,0 +1,101 @@
+<div class="quiz-container">
+    <div class="quiz-header">
+        <h1>🎯 Quiz Mode</h1>
+        <button (click)="goToDashboard()" class="btn-back">← Dashboard</button>
+    </div>
+
+    <!-- Setup Screen -->
+    <div class="quiz-setup" *ngIf="currentState === 'setup'">
+        <div class="setup-card">
+            <h2>Configure Your Quiz</h2>
+
+            <div class="form-group">
+                <label>Select Level</label>
+                <select [(ngModel)]="selectedLevel">
+                    <option value="">All Levels</option>
+                    <option value="N5">N5 - Beginner</option>
+                    <option value="N4">N4 - Elementary</option>
+                    <option value="N3">N3 - Intermediate</option>
+                    <option value="N2">N2 - Pre-Advanced</option>
+                    <option value="N1">N1 - Advanced</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Questions</label>
+                <select [(ngModel)]="questionCount">
+                    <option [value]="5">5 Questions</option>
+                    <option [value]="10">10 Questions</option>
+                    <option [value]="15">15 Questions</option>
+                    <option [value]="20">20 Questions</option>
+                </select>
+            </div>
+
+            <button (click)="startQuiz()" [disabled]="loading" class="btn-start">
+                {{ loading ? 'Loading...' : 'Start Quiz 🚀' }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Playing Screen -->
+    <div class="quiz-playing" *ngIf="currentState === 'playing' && getCurrentQuestion()">
+        <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="((currentQuestionIndex + 1) / questions.length) * 100"></div>
+        </div>
+        <div class="progress-text">Question {{ currentQuestionIndex + 1 }} of {{ questions.length }}</div>
+
+        <div class="question-card">
+            <div class="question-type">{{ getCurrentQuestion()?.questionType === 'KANJI_TO_MEANING' ? '📖 Kanji →
+                Meaning' : '💭 Meaning → Kanji' }}</div>
+            <h2 class="question-text">{{ getCurrentQuestion()?.question }}</h2>
+
+            <div class="options-grid">
+                <button *ngFor="let option of getCurrentQuestion()?.options" (click)="selectAnswer(option)"
+                    [class.selected]="selectedAnswer === option" class="option-btn">
+                    {{ option }}
+                </button>
+            </div>
+
+            <button (click)="submitAnswer()" [disabled]="!selectedAnswer || loading" class="btn-submit">
+                {{ currentQuestionIndex === questions.length - 1 ? 'Finish Quiz' : 'Next Question →' }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div class="quiz-result" *ngIf="currentState === 'result' && result">
+        <div class="result-card" [ngClass]="getScoreClass()">
+            <div class="score-circle">
+                <span class="score-value">{{ result.score }}%</span>
+            </div>
+
+            <h2>{{ result.message }}</h2>
+
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-value">{{ result.correctAnswers }}</span>
+                    <span class="stat-label">Correct</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">{{ result.totalQuestions - result.correctAnswers }}</span>
+                    <span class="stat-label">Wrong</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">{{ result.totalQuestions }}</span>
+                    <span class="stat-label">Total</span>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button (click)="restartQuiz()" class="btn-restart">Try Again 🔄</button>
+                <button (click)="goToDashboard()" class="btn-dashboard">Dashboard 🏠</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-overlay" *ngIf="loading">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+</div>
