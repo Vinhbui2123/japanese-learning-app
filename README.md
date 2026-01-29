@@ -201,43 +201,6 @@ japanese-learning-app/
     └── README.md
 ```
 
----
-
-## 🎯 Key Learning Points
-
-This project demonstrates:
-
-- ✅ **Layered Architecture** (Controller → Service → Repository)
-- ✅ **JWT-based Authentication** with Spring Security
-- ✅ **RESTful API** design with consistent responses
-- ✅ **JPA Relationships** (Many-to-One, unique constraints)
-- ✅ **Custom Queries** with `@Query` annotations
-- ✅ **Global Exception Handling** (`@RestControllerAdvice`)
-- ✅ **Angular Services & RxJS** for state management
-- ✅ **Route Guards** for authentication/authorization
-- ✅ **HTTP Interceptors** for token attachment
-
----
-
-## 🔜 Future Enhancements
-
-- [ ] Quiz system (multiple choice, fill-in-blank)
-- [ ] Chart.js integration for progress visualization
-- [ ] Audio file upload for vocabulary
-- [ ] Cloud storage integration (AWS S3)
-- [ ] Mobile app (React Native/Flutter)
-- [ ] Dark mode theme
-- [ ] Export/Import vocabulary decks
-- [ ] Gamification (levels, badges)
-
----
-
-## 📝 License
-
-MIT
-
----
-
 ## 👨‍💻 Author
 
 Built as a learning project to master **Java Spring Boot** development with real-world application features.
